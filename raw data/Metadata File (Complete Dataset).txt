@@ -1,0 +1,49 @@
+### **Metadata File (Complete Dataset Description)**
+
+#### **1. Transactions File (`transactions.csv`)**
+| Column Name          | Data Type    | Description                                                               | Possible Values/Range           | Notes/Challenges                                                            |
+|----------------------|--------------|---------------------------------------------------------------------------|---------------------------------|------------------------------------------------------------------------------|
+| **EventType**        | String       | Type of event related to the transaction                                  | BlackFriday, Valentine, Christmas, Normal | 70% of data is concentrated on specific events.                               |
+| **TrafficMultiplier**| Float        | Traffic increase factor on special days (1=Normal, 5=Peak)                | 1.0 to 5.0                      | Nonlinear correlation with `SaleAmountEUR`.                                   |
+| **ABTestGroup**      | String       | A/B test group for testing advertising strategies                         | Control, Variation1, Variation2 | 15% of data has incorrect grouping.                                            |
+| **SaleAmountEUR**    | Float        | Sales amount in euros (after currency conversion)                         | Positive/Negative               | 5% Outliers (e.g., negative values or more than 100,000 euros).               |
+| **BranchID**         | String       | Unique branch ID (Format: BR-XXX)                                         | BR-001 to BR-017                | -                                                                             |
+
+---
+
+#### **2. Branches File (`branches.csv`)**
+| Column Name          | Data Type    | Description                                                               | Possible Values/Range           | Notes/Challenges                                                            |
+|----------------------|--------------|---------------------------------------------------------------------------|---------------------------------|------------------------------------------------------------------------------|
+| **BranchID**         | String       | Unique branch ID                                                          | BR-001 to BR-017                | -                                                                             |
+| **FixedCostEUR**     | Integer      | Monthly fixed costs (rent, salaries, insurance)                           | 40,000 to 120,000               | 2% Outlier (e.g., BR-005 with 120,000 euros).                                 |
+| **VariableCostEUR**  | Integer      | Monthly variable costs (utilities, maintenance)                           | 10,000 to 30,000                | 5% of data has `VariableCost > FixedCost`.                                    |
+| **CurrentAdStrategy**| String       | Current advertising strategy (combination of platforms)                   | Combination of: SocialMedia, TV, Email, Influencer, Instagram, GoogleAds, Shopify | Example: `Instagram+GoogleAds`, 10% of branches use invalid strategies.     |
+
+---
+
+#### **3. Ad History File (`ad_history.csv`)**
+| Column Name          | Data Type    | Description                                                               | Possible Values/Range           | Notes/Challenges                                                            |
+|----------------------|--------------|---------------------------------------------------------------------------|---------------------------------|------------------------------------------------------------------------------|
+| **BranchID**         | String       | Branch ID                                                                 | BR-001 to BR-017                | -                                                                             |
+| **AdStrategy**       | String       | Advertising strategy applied in the time period                           | Combination of platforms        | 5% of records include non-existent platforms (e.g., `TikTok`).                |
+| **StartDate**        | Date         | Strategy start date (Format: YYYY-MM-DD)                                  | 2020-01-01 to 2023-12-31        | 10% of data lacks a start date.                                                |
+| **EndDate**          | Date         | Strategy end date (Null for current strategy)                             | Null or valid date              | 3% of records have `EndDate < StartDate`.                                     |
+
+---
+
+### **General Notes**
+1. **Key Challenges**:
+   - **Irregular Data**: Negative values in `SaleAmountEUR`, unreasonable costs.
+   - **Historical Discontinuity**: Incomplete ad history for some branches.
+   - **Inconsistent A/B Testing**: Overlap of control and test groups with old strategies.
+
+2. **Analytical Opportunities**:
+   - **Ad ROI Analysis**: `(Total Sales - Costs) / Advertising Budget`.
+   - **Optimization Simulation**: Combining advertising strategies for maximum profit.
+   - **Fraud Detection**: Identifying branches with high costs and low sales.
+
+3. **Recommendations for Users**:
+   - **Beginner Level**: Focus on data cleaning (e.g., removing outliers).
+   - **Advanced Level**: Implementing ML models to predict the best advertising strategy.
+
+---
